@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅プラン - かんたん旅行プランナー</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Hero / Landing -->
+  <header class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <i class="fas fa-paper-plane"></i>
+      </div>
+      <h1 class="hero-title">旅プラン</h1>
+      <p class="hero-subtitle">あなただけの旅行プランを、かんたんに。</p>
+      <button class="btn-start" onclick="startPlanning()">
+        <span>旅行を計画する</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+    <div class="hero-scroll-hint">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <!-- Planning Form -->
+  <section class="planner-section" id="planner">
+    <div class="planner-container">
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step active" data-step="1">
+            <div class="step-dot"><i class="fas fa-map-marker-alt"></i></div>
+            <span>基本情報</span>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="step-dot"><i class="fas fa-heart"></i></div>
+            <span>好み</span>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="step-dot"><i class="fas fa-sliders-h"></i></div>
+            <span>こだわり</span>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="step-dot"><i class="fas fa-magic"></i></div>
+            <span>プラン生成</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Basic Info -->
+      <div class="form-step active" id="step1">
+        <div class="step-header">
+          <h2><i class="fas fa-map-marker-alt"></i> 基本情報を教えてください</h2>
+          <p>まずは旅行の基本的な情報から始めましょう</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fas fa-search"></i> キーワード・行きたい場所</label>
+            <input type="text" id="keyword" placeholder="例: 京都 温泉、沖縄 ビーチ、北海道 グルメ" class="input-main">
+            <div class="keyword-suggestions" id="keywordSuggestions">
+              <button type="button" onclick="setKeyword('京都 寺社巡り')">🏯 京都 寺社巡り</button>
+              <button type="button" onclick="setKeyword('沖縄 ビーチリゾート')">🏖️ 沖縄 ビーチ</button>
+              <button type="button" onclick="setKeyword('北海道 グルメ旅')">🦀 北海道 グルメ</button>
+              <button type="button" onclick="setKeyword('東京 観光')">🗼 東京 観光</button>
+              <button type="button" onclick="setKeyword('大阪 食べ歩き')">🍜 大阪 食べ歩き</button>
+              <button type="button" onclick="setKeyword('箱根 温泉')">♨️ 箱根 温泉</button>
+              <button type="button" onclick="setKeyword('金沢 歴史文化')">🎨 金沢 歴史文化</button>
+              <button type="button" onclick="setKeyword('福岡 屋台巡り')">🍢 福岡 屋台巡り</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-home"></i> 出発地</label>
+              <input type="text" id="departure" placeholder="例: 東京">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-flag"></i> 行き先</label>
+              <input type="text" id="destination" placeholder="例: 京都">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> 出発日</label>
+              <input type="date" id="startDate">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-calendar-check"></i> 帰着日</label>
+              <input type="date" id="endDate">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-users"></i> 人数</label>
+              <select id="people">
+                <option value="1">1人（ひとり旅）</option>
+                <option value="2" selected>2人</option>
+                <option value="3">3人</option>
+                <option value="4">4人</option>
+                <option value="5+">5人以上</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-wallet"></i> 予算（1人あたり）</label>
+              <select id="budget">
+                <option value="low">〜3万円（節約旅）</option>
+                <option value="medium" selected>3〜7万円（スタンダード）</option>
+                <option value="high">7〜15万円（ちょっと贅沢）</option>
+                <option value="luxury">15万円〜（プレミアム）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-next" onclick="nextStep(2)">
+            次へ <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Preferences -->
+      <div class="form-step" id="step2">
+        <div class="step-header">
+          <h2><i class="fas fa-heart"></i> 旅の好みを教えてください</h2>
+          <p>あなたに合ったプランを作るためのヒントです</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fas fa-bullseye"></i> 旅行の目的（複数選択可）</label>
+            <div class="chip-group" id="purposeChips">
+              <button type="button" class="chip" data-value="sightseeing">🏛️ 観光</button>
+              <button type="button" class="chip" data-value="gourmet">🍽️ グルメ</button>
+              <button type="button" class="chip" data-value="relaxation">🧘 リラックス</button>
+              <button type="button" class="chip" data-value="adventure">🏔️ アクティビティ</button>
+              <button type="button" class="chip" data-value="culture">🎭 文化体験</button>
+              <button type="button" class="chip" data-value="shopping">🛍️ ショッピング</button>
+              <button type="button" class="chip" data-value="nature">🌿 自然</button>
+              <button type="button" class="chip" data-value="photo">📸 写真映え</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-utensils"></i> 食の好み（複数選択可）</label>
+            <div class="chip-group" id="foodChips">
+              <button type="button" class="chip" data-value="local">🏠 地元の名物</button>
+              <button type="button" class="chip" data-value="seafood">🐟 海鮮</button>
+              <button type="button" class="chip" data-value="meat">🥩 お肉</button>
+              <button type="button" class="chip" data-value="sweets">🍰 スイーツ</button>
+              <button type="button" class="chip" data-value="ramen">🍜 ラーメン</button>
+              <button type="button" class="chip" data-value="cafe">☕ カフェ巡り</button>
+              <button type="button" class="chip" data-value="izakaya">🍶 居酒屋</button>
+              <button type="button" class="chip" data-value="vegetarian">🥗 ヘルシー</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-running"></i> 体力レベル</label>
+              <div class="range-container">
+                <input type="range" id="stamina" min="1" max="5" value="3" class="range-input">
+                <div class="range-labels">
+                  <span>のんびり派</span>
+                  <span>普通</span>
+                  <span>アクティブ派</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-sun"></i> 朝型？夜型？</label>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn active" data-value="morning" onclick="setToggle(this, 'chronotype')">
+                  🌅 朝型
+                </button>
+                <button type="button" class="toggle-btn" data-value="night" onclick="setToggle(this, 'chronotype')">
+                  🌙 夜型
+                </button>
+                <button type="button" class="toggle-btn" data-value="flexible" onclick="setToggle(this, 'chronotype')">
+                  🔄 どちらでも
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-car"></i> 移動手段（複数選択可）</label>
+            <div class="chip-group" id="transportChips">
+              <button type="button" class="chip" data-value="train">🚃 電車</button>
+              <button type="button" class="chip" data-value="bus">🚌 バス</button>
+              <button type="button" class="chip" data-value="car">🚗 レンタカー</button>
+              <button type="button" class="chip" data-value="walk">🚶 徒歩中心</button>
+              <button type="button" class="chip" data-value="taxi">🚕 タクシー</button>
+              <button type="button" class="chip" data-value="bicycle">🚲 自転車</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-prev" onclick="prevStep(1)">
+            <i class="fas fa-arrow-left"></i> 戻る
+          </button>
+          <button class="btn-next" onclick="nextStep(3)">
+            次へ <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Details -->
+      <div class="form-step" id="step3">
+        <div class="step-header">
+          <h2><i class="fas fa-sliders-h"></i> もう少し詳しく教えてください</h2>
+          <p>こだわりがあればより良いプランが作れます（任意）</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fas fa-star"></i> 絶対に行きたい場所</label>
+            <input type="text" id="mustVisit" placeholder="例: 清水寺、嵐山竹林">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-ban"></i> 行きたくない場所・避けたい場所</label>
+            <input type="text" id="avoid" placeholder="例: 人混みが激しい場所">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-check-circle"></i> その他の条件</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-card">
+                <input type="checkbox" id="withKids">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">👶</span>
+                  <span>子ども連れ</span>
+                </div>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" id="lightLuggage">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">🧳</span>
+                  <span>荷物は少なく</span>
+                </div>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" id="rainPlan">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">☔</span>
+                  <span>雨の日対応</span>
+                </div>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" id="accessible">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">♿</span>
+                  <span>バリアフリー</span>
+                </div>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" id="petFriendly">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">🐾</span>
+                  <span>ペット同伴</span>
+                </div>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" id="photoSpots">
+                <div class="checkbox-content">
+                  <span class="checkbox-icon">📷</span>
+                  <span>写真スポット重視</span>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment"></i> その他のリクエスト</label>
+            <textarea id="otherRequest" rows="3" placeholder="例: 夕日が見えるスポットに行きたい、お土産を買う時間が欲しい"></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-prev" onclick="prevStep(2)">
+            <i class="fas fa-arrow-left"></i> 戻る
+          </button>
+          <button class="btn-generate" onclick="generatePlan()">
+            <i class="fas fa-magic"></i> プランを生成する
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Loading -->
+      <div class="form-step" id="step4">
+        <div class="loading-screen">
+          <div class="loading-animation">
+            <div class="plane-loader">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div class="loading-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <h2>あなたにぴったりのプランを作成中...</h2>
+          <p class="loading-status" id="loadingStatus">旅行先の情報を収集しています</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section class="results-section" id="results" style="display:none;">
+    <div class="results-container">
+      <!-- Result Header -->
+      <div class="result-header">
+        <div class="result-header-content">
+          <h1 id="resultTitle">京都 2泊3日の旅</h1>
+          <div class="result-meta">
+            <span><i class="fas fa-calendar"></i> <span id="resultDates"></span></span>
+            <span><i class="fas fa-users"></i> <span id="resultPeople"></span></span>
+            <span><i class="fas fa-wallet"></i> <span id="resultBudget"></span></span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-action" onclick="window.print()">
+            <i class="fas fa-print"></i> 印刷
+          </button>
+          <button class="btn-action" onclick="startOver()">
+            <i class="fas fa-redo"></i> やり直す
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="main" onclick="switchTab('main')">
+          <i class="fas fa-route"></i> メインプラン
+        </button>
+        <button class="tab-btn" data-tab="rain" onclick="switchTab('rain')">
+          <i class="fas fa-cloud-rain"></i> 雨の日プラン
+        </button>
+        <button class="tab-btn" data-tab="budget" onclick="switchTab('budget')">
+          <i class="fas fa-piggy-bank"></i> 節約プラン
+        </button>
+        <button class="tab-btn" data-tab="lowenergy" onclick="switchTab('lowenergy')">
+          <i class="fas fa-couch"></i> 省エネプラン
+        </button>
+        <button class="tab-btn" data-tab="crowd" onclick="switchTab('crowd')">
+          <i class="fas fa-user-slash"></i> 混雑回避
+        </button>
+        <button class="tab-btn" data-tab="kids" onclick="switchTab('kids')">
+          <i class="fas fa-baby"></i> 子連れプラン
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="tab-content active" id="tab-main"></div>
+      <div class="tab-content" id="tab-rain"></div>
+      <div class="tab-content" id="tab-budget"></div>
+      <div class="tab-content" id="tab-lowenergy"></div>
+      <div class="tab-content" id="tab-crowd"></div>
+      <div class="tab-content" id="tab-kids"></div>
+
+      <!-- Map Section -->
+      <div class="map-section" id="mapSection">
+        <h2><i class="fas fa-map-marked-alt"></i> ルートマップ</h2>
+        <p class="map-description">スケジュールに基づいた各日のルートを表示しています</p>
+        <div class="map-day-tabs" id="mapDayTabs"></div>
+        <div class="map-container" id="mapContainer"></div>
+        <div class="map-spots-list" id="mapSpotsList"></div>
+      </div>
+
+      <!-- Travel Tips -->
+      <div class="tips-section" id="tipsSection"></div>
+
+      <!-- Packing List -->
+      <div class="packing-section" id="packingSection"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>旅プラン &copy; 2026 - あなたの旅をもっと楽しく</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
